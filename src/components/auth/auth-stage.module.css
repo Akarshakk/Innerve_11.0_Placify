@@ -18,8 +18,12 @@
 /* ---------- the diagonal panel ---------- */
 /* The glow sits on a wrapper so it follows the clipped (diagonal) edge of the panel inside it. */
 .glow {
-  position: absolute;
-  inset: 0;
+  /* Pinned to the window, not the page: a long form must not push the photo's faces below the fold. */
+  position: sticky;
+  top: 0;
+  grid-area: 1 / 1 / 2 / 3;
+  align-self: start;
+  height: 100vh;
   z-index: 0;
   pointer-events: none;
   filter: drop-shadow(0 0 9px rgba(184, 144, 58, 0.6)) drop-shadow(0 0 26px rgba(184, 144, 58, 0.22));
@@ -54,6 +58,17 @@
 .photoOn {
   opacity: 1;
 }
+/* The log-in group photo has its people along the bottom edge. Zoomed from that edge, they rise into the middle of the panel, clear of the caption. */
+.photoLogin {
+  transform: scale(1.28);
+  transform-origin: 55% 100%;
+}
+/* The photo is stretched across the whole stage but only its left part shows, so slide the student into that part. */
+.photoSignup {
+  object-position: 50% 0%;
+  transform: translateX(-30%) scale(1.3);
+  transform-origin: 0 0;
+}
 .shade {
   position: absolute;
   inset: 0;
@@ -80,7 +95,7 @@
   flex-direction: column;
   justify-content: space-between;
   height: 100vh;
-  padding: 36px 44px 48px;
+  padding: 36px 44px clamp(72px, 13vh, 140px);
 }
 .copy a {
   pointer-events: auto;

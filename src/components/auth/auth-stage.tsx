@@ -87,7 +87,7 @@ export default function AuthStage({ initial }: { initial: Mode }) {
               unoptimized
               loading="eager"
               fetchPriority={m === initial ? "high" : "auto"}
-              className={`${s.photo} ${shown === m ? s.photoOn : ""}`}
+              className={`${s.photo} ${m === "login" ? s.photoLogin : s.photoSignup} ${shown === m ? s.photoOn : ""}`}
             />
           ))}
           <div className={s.shade} aria-hidden="true" />
