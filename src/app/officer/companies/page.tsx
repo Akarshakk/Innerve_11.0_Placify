@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { StaffGate } from "@/components/officer/shell";
 import CompaniesView from "./companies-view";
-
-export const metadata: Metadata = { title: "Companies and JDs · Placement office · Placify" };
 
 export default function Page() {
   return (

@@ -9,7 +9,7 @@ const body = Hanken_Grotesk({ variable: "--l-body", subsets: ["latin"], weight: 
 const serifFallback = Newsreader({ variable: "--font-serif-fallback", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Placify: verified skills, explainable placements",
+  title: "Placify",
   description:
     "Placify turns student evidence into a verified skill profile and runs eligibility, drives and shortlists, with a T&P officer approving every decision that affects a student.",
 };

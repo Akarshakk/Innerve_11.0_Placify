@@ -1,27 +1,22 @@
 import Link from "next/link";
 import s from "./brand.module.css";
 
-/** Placify crest: a shield holding two sync arcs. */
+/** Placify mark: a P whose bowl holds a gold verification tick (verified, then placed). */
 export function PlacifyMark({ size = 40, tone = "navy" }: { size?: number; tone?: "navy" | "light" | "ink" }) {
-  const shieldFill = tone === "navy" ? "#0b1f3f" : tone === "ink" ? "#071428" : "none";
-  const shieldStroke = tone === "light" ? "#ffffff" : shieldFill;
-  const arc = tone === "light" ? "#ffffff" : "#e9d6a6";
+  const tile = tone === "light" ? "#ffffff" : tone === "ink" ? "#071428" : "#0b1f3f";
+  const letter = tone === "light" ? "#0b1f3f" : "#ffffff";
+  const tick = tone === "light" ? "#b8903a" : "#d9b25a";
   return (
-    <svg width={size} height={size * 1.12} viewBox="0 0 44 49" fill="none" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect width="64" height="64" rx="15" fill={tile} />
       <path
-        d="M22 2.5l17.5 5.2v14.6c0 11-7.3 19.2-17.5 24.2C11.8 41.5 4.5 33.3 4.5 22.3V7.7L22 2.5z"
-        fill={shieldFill}
-        stroke={shieldStroke}
-        strokeWidth="2"
+        d="M21.5 50.5V13.5h13.5a11.75 11.75 0 0 1 0 23.5H21.5"
+        stroke={letter}
+        strokeWidth="6.5"
+        strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <g stroke={arc} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14.5 21.5a8 8 0 0 1 13.8-4.6" />
-        <path d="M29.2 12.8v4.6h-4.6" />
-        <path d="M29.5 25.5a8 8 0 0 1-13.8 4.6" />
-        <path d="M14.8 34.2v-4.6h4.6" />
-      </g>
-      <circle cx="22" cy="23.5" r="2.2" fill="#b8903a" />
+      <path d="M29.3 25.4l3.7 3.7 7.3-8.1" stroke={tick} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -29,7 +24,7 @@ export function PlacifyMark({ size = 40, tone = "navy" }: { size?: number; tone?
 export function Logo({ tone = "navy", sub = true }: { tone?: "navy" | "light"; sub?: boolean }) {
   return (
     <Link href="/" className={s.logo} aria-label="Placify home">
-      <PlacifyMark size={34} tone={tone} />
+      <PlacifyMark size={36} tone={tone} />
       <span>
         <span className={`${s.name} ${tone === "light" ? s.light : ""}`}>Placify</span>
         {sub && <span className={`${s.sub} ${tone === "light" ? s.lightSub : ""}`}>Placement intelligence</span>}

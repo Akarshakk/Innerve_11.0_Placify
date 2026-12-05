@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { MeGate } from "@/components/student/shell";
 import QuizView from "./quiz-view";
-
-export const metadata: Metadata = { title: "Skill quiz · Placify" };
 
 export default function QuizPage() {
   return (

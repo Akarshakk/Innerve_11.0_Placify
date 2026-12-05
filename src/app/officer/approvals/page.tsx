@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { StaffGate } from "@/components/officer/shell";
 import ApprovalsView from "./approvals-view";
-
-export const metadata: Metadata = { title: "Approvals · Placement office · Placify" };
 
 export default function ApprovalsPage() {
   return (
