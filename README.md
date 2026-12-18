@@ -16,7 +16,7 @@ T&P officer, and every step lands in a tamper-evident audit log.
 
 <br/>
 
-### **[ Open Placify live → ](https://cheese-layers-qasar-round1.vercel.app)**
+### **[ Open Placify live → ](https://placify-for-college.vercel.app)**
 
 <br/>
 
@@ -341,6 +341,6 @@ Placify is built on one idea: **a placement decision should come with its proof,
 
 <br/>
 
-### **[ Open Placify live → ](https://cheese-layers-qasar-round1.vercel.app)**
+### **[ Open Placify live → ](https://placify-for-college.vercel.app)**
 
 </div>
